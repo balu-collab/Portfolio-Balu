@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Balaji — Omnitrix Portfolio</title>
+  <style>
+    :root {
+      --bg: #070b08;
+      --panel: #0e1611;
+      --neon: #00ff41;
+      --neon-dim: rgba(0, 255, 65, 0.25);
+      --text: #e6fff0;
+      --muted: #8fb39c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #112618, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      border: 2px solid var(--neon);
+      box-shadow: 0 0 24px var(--neon-dim);
+      border-radius: 16px;
+      padding: 28px;
+      background: var(--panel);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      color: var(--bg);
+      background: var(--neon);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+    h1 { font-size: 2rem; color: var(--neon); }
+    .sub { color: var(--muted); margin-top: 6px; }
+    .dial-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button.dial {
+      background: transparent;
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.dial.active, button.dial:hover {
+      background: var(--neon);
+      color: var(--bg);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--neon-dim);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { color: var(--neon); margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--neon-dim);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section h2 { color: var(--neon); font-size: 1.25rem; margin-bottom: 10px; }
+    a { color: var(--neon); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">OMNITRIX OS v10.0</span>
+      <h1>M. Balaji</h1>
+      <p class="sub">Python Full Stack &amp; GenAI Engineer • B.Tech CSE (QIS College of Engineering &amp; Technology)</p>
+      <div class="dial-bar">
+        <button class="dial active" onclick="filterMode('all', this)">All Aliens</button>
+        <button class="dial" onclick="filterMode('rag', this)">RAG Core</button>
+        <button class="dial" onclick="filterMode('agent', this)">Agent Core</button>
+        <button class="dial" onclick="filterMode('fullstack', this)">Full-Stack Core</button>
+      </div>
+    </header>
+
+    <section class="grid" id="projects">
+      <article class="card" data-mode="rag">
+        <h3>RAG-Based Enterprise Document Q&amp;A Assistant</h3>
+        <p class="meta">Python • FastAPI • LangChain • PostgreSQL/pgvector • React</p>
+        <p>PDF ingestion, contextual embeddings, semantic vector search, and source-cited Q&amp;A.</p>
+      </article>
+      <article class="card" data-mode="agent">
+        <h3>Intelligent Autonomous AI Agent &amp; Copilot</h3>
+        <p class="meta">Python • LangChain • Pydantic • LLMs • FastAPI</p>
+        <p>Tool execution, multi-step reasoning, structured extraction, and workflow orchestration.</p>
+      </article>
+      <article class="card" data-mode="fullstack">
+        <h3>Full-Stack GenAI Web Application</h3>
+        <p class="meta">Python • FastAPI • Next.js/React • Tailwind CSS • PostgreSQL</p>
+        <p>Real-time AI content generation, authentication, and persistent session history.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>DNA Skill Matrix</h2>
+      <p>Python, SQL, JavaScript, HTML5, CSS3, Embedded C/C++, FastAPI, LangChain, Pydantic, TensorFlow, Keras, PostgreSQL, Git/GitHub.</p>
+    </section>
+
+    <section class="section">
+      <h2>Plumber Academy &amp; Comms</h2>
+      <p>B.Tech in CSE at QIS College of Engineering and Technology (Expected 2028, CGPA: 6.6) • NPTEL Python Programming Coursework.</p>
+      <div class="links">
+        <a href="https://github.com/balu-collab" target="_blank">GitHub (balu-collab)</a>
+        <a href="https://www.linkedin.com/in/m-balaji-662824311" target="_blank">LinkedIn</a>
+        <a href="mailto:manam.balaji137@gmail.com">manam.balaji137@gmail.com</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function filterMode(mode, btn) {
+      document.querySelectorAll('.dial').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#projects .card').forEach(card => {
+        card.style.display = (mode === 'all' || card.dataset.mode === mode) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
