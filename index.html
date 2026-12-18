@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -396,7 +397,6 @@
           <div class="ring-inner"></div>
           <div class="dial-core">
             <div class="alien-symbol-container" id="symbolContainer">
-              <!-- Default Symbol -->
               <svg width="40" height="40" viewBox="0 0 100 100">
                 <polygon points="50,10 90,40 50,90 10,40" fill="#020503" stroke="var(--alien-accent)" stroke-width="6"/>
               </svg>
@@ -406,7 +406,6 @@
         
         <div class="hero-sprite-container">
           <div id="characterIllustration" class="moving-sprite">
-            <!-- Distinct Alien/Hero SVG Visuals -->
             <svg viewBox="0 0 100 100" width="100%" height="100%">
               <circle cx="50" cy="50" r="40" fill="var(--alien-primary)" opacity="0.3" filter="blur(8px)"/>
               <polygon points="50,15 85,50 50,85 15,50" fill="var(--alien-primary)"/>
@@ -577,9 +576,11 @@
       document.getElementById('characterIllustration').innerHTML = form.svg;
 
       const dial = document.getElementById('omnitrix');
-      dial.classList.remove('transforming');
-      void dial.offsetWidth;
-      dial.classList.add('transforming');
+      if (dial) {
+        dial.classList.remove('transforming');
+        void dial.offsetWidth;
+        dial.classList.add('transforming');
+      }
 
       document.querySelectorAll('.card[data-hero]').forEach(card => {
         if (form.filter === 'all' || card.getAttribute('data-hero') === form.filter) {
