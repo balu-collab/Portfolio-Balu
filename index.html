@@ -391,7 +391,7 @@
       </div>
 
       <div class="dial-area">
-        <div class="dial-wrapper" id="omnitrix" onclick="transformAlien()">
+        <div class="dial-wrapper" id="omnitrix">
           <div class="ring-outer"></div>
           <div class="ring-mid"></div>
           <div class="ring-inner"></div>
@@ -521,80 +521,90 @@
   </div>
 
   <script>
-    const alienForms = [
-      {
-        name: 'OMNI-PRIME',
-        status: 'ALL HEROES ACTIVE',
-        primary: '#00FF41',
-        secondary: '#008F11',
-        glow: 'rgba(0, 255, 65, 0.4)',
-        filter: 'all',
-        svg: <svg viewBox="0 0 100 100" width="100%" height="100%"><polygon points="50,10 90,50 50,90 10,50" fill="#00FF41"/><polygon points="50,25 75,50 50,75 25,50" fill="#020503"/></svg>
-      },
-      {
-        name: 'HEATBLAST',
-        status: 'RAG CORE ENGAGED',
-        primary: '#FF5722',
-        secondary: '#E64A19',
-        glow: 'rgba(255, 87, 34, 0.5)',
-        filter: 'rag',
-        svg: <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="35" fill="var(--alien-primary)"/><path d="M40,75 Q50,45 60,75 Z" fill="#FFE082"/><path d="M30,85 Q50,55 70,85 Z" fill="#FF8F00"/></svg>
-      },
-      {
-        name: 'XLR8',
-        status: 'AI AGENT CORE ENGAGED',
-        primary: '#03A9F4',
-        secondary: '#0288D1',
-        glow: 'rgba(3, 169, 244, 0.5)',
-        filter: 'agent',
-        svg: <svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M20,60 L50,20 L80,60 L60,80 L40,80 Z" fill="var(--alien-primary)"/><line x1="50" y1="20" x2="50" y2="80" stroke="#fff" stroke-width="4"/></svg>
-      },
-      {
-        name: 'UPGRADE',
-        status: 'FULL-STACK CORE ENGAGED',
-        primary: '#9C27B0',
-        secondary: '#7B1FA2',
-        glow: 'rgba(156, 39, 176, 0.5)',
-        filter: 'fullstack',
-        svg: <svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="25" y="25" width="50" height="50" rx="10" fill="var(--alien-primary)"/><line x1="25" y1="50" x2="75" y2="50" stroke="#fff" stroke-width="4"/><line x1="50" y1="25" x2="50" y2="75" stroke="#fff" stroke-width="4"/></svg>
-      }
-    ];
-
-    let currentFormIndex = 0;
-
-    function applyAlienForm(index) {
-      const form = alienForms[index];
-      const root = document.documentElement;
-
-      root.style.setProperty('--alien-primary', form.primary);
-      root.style.setProperty('--alien-secondary', form.secondary);
-      root.style.setProperty('--alien-glow', form.glow);
-
-      document.getElementById('heroName').textContent = form.name;
-      document.getElementById('hudStatus').textContent = OMNITRIX OS // ${form.status};
-
-      document.getElementById('characterIllustration').innerHTML = form.svg;
-
-      const dial = document.getElementById('omnitrix');
-      if (dial) {
-        dial.classList.remove('transforming');
-        void dial.offsetWidth;
-        dial.classList.add('transforming');
-      }
-
-      document.querySelectorAll('.card[data-hero]').forEach(card => {
-        if (form.filter === 'all' || card.getAttribute('data-hero') === form.filter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
+    document.addEventListener('DOMContentLoaded', () => {
+      const alienForms = [
+        {
+          name: 'OMNI-PRIME',
+          status: 'ALL HEROES ACTIVE',
+          primary: '#00FF41',
+          secondary: '#008F11',
+          glow: 'rgba(0, 255, 65, 0.4)',
+          filter: 'all',
+          svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><polygon points="50,10 90,50 50,90 10,50" fill="#00FF41"/><polygon points="50,25 75,50 50,75 25,50" fill="#020503"/></svg>`
+        },
+        {
+          name: 'HEATBLAST',
+          status: 'RAG CORE ENGAGED',
+          primary: '#FF5722',
+          secondary: '#E64A19',
+          glow: 'rgba(255, 87, 34, 0.5)',
+          filter: 'rag',
+          svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="35" fill="var(--alien-primary)"/><path d="M40,75 Q50,45 60,75 Z" fill="#FFE082"/><path d="M30,85 Q50,55 70,85 Z" fill="#FF8F00"/></svg>`
+        },
+        {
+          name: 'XLR8',
+          status: 'AI AGENT CORE ENGAGED',
+          primary: '#03A9F4',
+          secondary: '#0288D1',
+          glow: 'rgba(3, 169, 244, 0.5)',
+          filter: 'agent',
+          svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M20,60 L50,20 L80,60 L60,80 L40,80 Z" fill="var(--alien-primary)"/><line x1="50" y1="20" x2="50" y2="80" stroke="#fff" stroke-width="4"/></svg>`
+        },
+        {
+          name: 'UPGRADE',
+          status: 'FULL-STACK CORE ENGAGED',
+          primary: '#9C27B0',
+          secondary: '#7B1FA2',
+          glow: 'rgba(156, 39, 176, 0.5)',
+          filter: 'fullstack',
+          svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="25" y="25" width="50" height="50" rx="10" fill="var(--alien-primary)"/><line x1="25" y1="50" x2="75" y2="50" stroke="#fff" stroke-width="4"/><line x1="50" y1="25" x2="50" y2="75" stroke="#fff" stroke-width="4"/></svg>`
         }
-      });
-    }
+      ];
 
-    function transformAlien() {
-      currentFormIndex = (currentFormIndex + 1) % alienForms.length;
-      applyAlienForm(currentFormIndex);
-    }
+      let currentFormIndex = 0;
+
+      function applyAlienForm(index) {
+        const form = alienForms[index];
+        const root = document.documentElement;
+
+        root.style.setProperty('--alien-primary', form.primary);
+        root.style.setProperty('--alien-secondary', form.secondary);
+        root.style.setProperty('--alien-glow', form.glow);
+
+        const heroNameElement = document.getElementById('heroName');
+        const hudStatusElement = document.getElementById('hudStatus');
+        const characterIllustration = document.getElementById('characterIllustration');
+
+        if (heroNameElement) heroNameElement.textContent = form.name;
+        if (hudStatusElement) hudStatusElement.textContent = `OMNITRIX OS // ${form.status}`;
+        if (characterIllustration) characterIllustration.innerHTML = form.svg;
+
+        const dial = document.getElementById('omnitrix');
+        if (dial) {
+          dial.classList.remove('transforming');
+          void dial.offsetWidth;
+          dial.classList.add('transforming');
+        }
+
+        document.querySelectorAll('.card[data-hero]').forEach(card => {
+          if (form.filter === 'all' || card.getAttribute('data-hero') === form.filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      function transformAlien() {
+        currentFormIndex = (currentFormIndex + 1) % alienForms.length;
+        applyAlienForm(currentFormIndex);
+      }
+
+      const omnitrixDial = document.getElementById('omnitrix');
+      if (omnitrixDial) {
+        omnitrixDial.addEventListener('click', transformAlien);
+      }
+    });
   </script>
 </body>
 </html>
