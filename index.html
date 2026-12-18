@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M. Balaji — Omnitrix OS v10.0 | Portfolio</title>
+  <title>M. Balaji — Omnitrix OS v10.0 // Hero Core</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
 
     :root {
       --bg: #020503;
-      --bg-card: rgba(9, 19, 13, 0.88);
-      --bg-card-hover: rgba(13, 28, 19, 0.96);
-      --neon-green: #00FF41;
-      --emerald: #00C832;
-      --glow: rgba(0, 255, 65, 0.55);
-      --glow-soft: rgba(0, 255, 65, 0.16);
+      --panel: rgba(9, 19, 13, 0.90);
+      --border: rgba(0, 255, 65, 0.3);
       --text: #E9FFF1;
       --text-muted: #8AB398;
-      --border: rgba(0, 255, 65, 0.28);
+      
+      /* Default Alien (Omni-Green) */
+      --alien-glow: rgba(0, 255, 65, 0.4);
+      --alien-primary: #00FF41;
+      --alien-secondary: #008F11;
+      --alien-accent: #FFFFFF;
     }
 
     * {
@@ -33,7 +34,7 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.6;
+      transition: background 0.5s ease;
     }
 
     .bg-grid {
@@ -42,15 +43,7 @@
       background-image: linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
       background-size: 40px 40px;
       z-index: -2;
-      animation: gridDrift 25s linear infinite;
-    }
-
-    .bg-radial {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 18%, rgba(0, 255, 65, 0.14) 0%, transparent 62%);
-      z-index: -1;
-      pointer-events: none;
+      animation: gridDrift 20s linear infinite;
     }
 
     @keyframes gridDrift {
@@ -58,206 +51,116 @@
       100% { background-position: 40px 40px; }
     }
 
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(2, 5, 3, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-    }
-
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .nav-brand {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.05rem;
-      color: var(--neon-green);
-      letter-spacing: 0.12em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      text-shadow: 0 0 12px var(--glow);
-    }
-
-    .status-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--neon-green);
-      box-shadow: 0 0 12px var(--neon-green);
-      animation: blinkPulse 1.6s infinite alternate;
-    }
-
-    @keyframes blinkPulse {
-      from { opacity: 0.4; transform: scale(0.85); }
-      to { opacity: 1; transform: scale(1.15); }
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.25s, text-shadow 0.25s;
-    }
-
-    .nav-links a:hover {
-      color: var(--neon-green);
-      text-shadow: 0 0 10px var(--glow);
+    .hero-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, var(--alien-glow) 0%, transparent 60%);
+      z-index: -1;
+      transition: background 0.6s ease;
+      pointer-events: none;
     }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 40px 20px;
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--panel);
+      border: 2px solid var(--border);
       border-radius: 24px;
       padding: 40px;
-      box-shadow: 0 0 40px rgba(0, 255, 65, 0.08), inset 0 0 24px rgba(0, 255, 65, 0.05);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 0 50px var(--alien-glow), inset 0 0 30px rgba(0, 255, 65, 0.05);
       position: relative;
       overflow: hidden;
       margin-bottom: 48px;
     }
 
-    .hero::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
-      animation: scanlineSweep 4s linear infinite;
-    }
-
-    @keyframes scanlineSweep {
-      0% { left: -100%; }
-      100% { left: 160%; }
-    }
-
-    .sys-badge {
+    .hud-badge {
       display: inline-block;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.16em;
-      background: var(--neon-green);
+      background: var(--alien-primary);
       color: #000;
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
-      box-shadow: 0 0 18px var(--glow);
+      box-shadow: 0 0 15px var(--alien-primary);
+      transition: all 0.5s ease;
     }
 
-    .hero h1 {
+    h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
       font-weight: 900;
-      color: var(--neon-green);
-      text-shadow: 0 0 22px var(--glow);
-      line-height: 1.1;
+      color: var(--alien-primary);
+      text-shadow: 0 0 20px var(--alien-glow);
       margin-bottom: 10px;
-      letter-spacing: 0.06em;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      transition: all 0.5s ease;
     }
 
-    .hero-subtitle {
+    .subtitle {
       font-family: 'Orbitron', sans-serif;
       font-size: 1rem;
-      font-weight: 700;
       color: var(--text);
-      letter-spacing: 0.06em;
       margin-bottom: 18px;
     }
 
-    .hero-bio {
+    .bio {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1rem;
+      line-height: 1.6;
       margin-bottom: 24px;
     }
 
-    .hero-actions {
+    .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .btn-omni {
+    .btn {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 10px;
       text-decoration: none;
       text-transform: uppercase;
       transition: all 0.3s ease;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      border: 1px solid var(--alien-primary);
     }
 
     .btn-primary {
-      background: var(--neon-green);
+      background: var(--alien-primary);
       color: #000;
-      border: 1px solid var(--neon-green);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 0 30px var(--neon-green);
+      box-shadow: 0 0 20px var(--alien-glow);
     }
 
     .btn-outline {
-      background: rgba(0, 255, 65, 0.06);
-      color: var(--neon-green);
-      border: 1px solid var(--border);
+      background: rgba(0, 255, 65, 0.05);
+      color: var(--alien-primary);
     }
 
-    .btn-outline:hover {
-      background: rgba(0, 255, 65, 0.16);
-      border-color: var(--neon-green);
-      box-shadow: 0 0 18px var(--glow-soft);
-    }
-
-    .dial-stage {
+    /* Dial Section */
+    .dial-area {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .omnitrix-dial {
+    .dial-wrapper {
       position: relative;
       width: 280px;
       height: 280px;
@@ -265,634 +168,430 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .omnitrix-dial:hover {
-      transform: scale(1.04);
+    .dial-wrapper:hover {
+      transform: scale(1.03);
     }
 
     .ring-outer {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 4px solid var(--neon-green);
-      box-shadow: 0 0 35px var(--glow), inset 0 0 25px var(--glow);
-      animation: spinCW 18s linear infinite;
+      border: 4px solid var(--alien-primary);
+      box-shadow: 0 0 30px var(--alien-glow), inset 0 0 20px var(--alien-glow);
+      animation: rotateCW 16s linear infinite;
+      transition: all 0.5s ease;
     }
 
-    .ring-ticks {
+    .ring-mid {
       position: absolute;
       inset: 14px;
       border-radius: 50%;
-      border: 3px dashed var(--emerald);
-      animation: spinCCW 26s linear infinite;
+      border: 3px dashed var(--alien-secondary);
+      animation: rotateCCW 24s linear infinite;
+      transition: all 0.5s ease;
     }
 
     .ring-inner {
       position: absolute;
       inset: 34px;
       border-radius: 50%;
-      border: 2px solid rgba(0, 255, 65, 0.45);
-      background: radial-gradient(circle, rgba(0, 255, 65, 0.18) 0%, rgba(2, 5, 3, 0.95) 75%);
+      border: 2px solid var(--alien-primary);
+      background: radial-gradient(circle, var(--alien-glow) 0%, transparent 80%);
+      transition: all 0.5s ease;
     }
 
-    .core-button {
+    .dial-core {
       position: relative;
       z-index: 2;
-      width: 136px;
-      height: 136px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--neon-green) 0%, var(--emerald) 65%, #00380E 100%);
-      box-shadow: 0 0 40px var(--neon-green), inset 0 0 18px #FFFFFF;
+      background: radial-gradient(circle, var(--alien-accent) 0%, var(--alien-primary) 40%, var(--alien-secondary) 100%);
+      box-shadow: 0 0 40px var(--alien-glow);
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: corePulse 2.2s ease-in-out infinite alternate;
-      transition: transform 0.35s ease;
+      animation: corePulse 2s ease-in-out infinite alternate;
+      transition: all 0.5s ease;
     }
 
-    .omnitrix-dial.transformed .core-button {
-      transform: rotate(90deg) scale(1.08);
-      box-shadow: 0 0 65px var(--neon-green), inset 0 0 26px #FFFFFF;
-    }
-
-    .hourglass {
-      width: 74px;
-      height: 74px;
+    .alien-symbol {
+      width: 50px;
+      height: 50px;
       background: #020503;
-      clip-path: polygon(0 0, 100% 0, 52% 50%, 100% 100%, 0 100%, 48% 50%);
+      clip-path: polygon(50% 0%, 100% 35%, 85% 100%, 15% 100%, 0% 35%);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.5s ease;
     }
 
-    .hourglass-inner {
-      width: 52px;
-      height: 52px;
-      background: var(--neon-green);
-      clip-path: polygon(0 0, 100% 0, 52% 50%, 100% 100%, 0 100%, 48% 50%);
-      transform: scale(0.68);
-    }
-
-    .dial-caption {
-      margin-top: 14px;
+    .hero-status {
+      margin-top: 16px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--neon-green);
+      letter-spacing: 0.15em;
+      color: var(--alien-primary);
       text-transform: uppercase;
+      padding: 6px 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 8px;
+      border: 1px solid var(--alien-primary);
+      transition: all 0.5s ease;
     }
 
-    @keyframes spinCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
+    @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     @keyframes corePulse {
-      from { box-shadow: 0 0 22px var(--emerald), inset 0 0 10px var(--neon-green); }
-      to { box-shadow: 0 0 52px var(--neon-green), inset 0 0 24px #FFFFFF; }
+      0% { box-shadow: 0 0 20px var(--alien-secondary), inset 0 0 10px #fff; }
+      100% { box-shadow: 0 0 50px var(--alien-primary), inset 0 0 25px #fff; }
     }
 
-    .section {
-      margin-bottom: 52px;
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+    /* Animated Hero Sprites */
+    .hero-sprite-container {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
     }
 
-    .section.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .moving-sprite {
+      width: 80px;
+      height: 80px;
+      animation: floatHero 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatHero {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(-2deg); }
     }
 
     .section-header {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: var(--alien-primary);
+      margin-bottom: 24px;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 15px;
     }
 
-    .section-header h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--neon-green);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      text-shadow: 0 0 14px var(--glow-soft);
-    }
-
-    .section-line {
+    .section-header::after {
+      content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, var(--neon-green), transparent);
-      opacity: 0.45;
+      background: linear-gradient(90deg, var(--alien-primary), transparent);
     }
 
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--neon-green);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 9px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--neon-green);
-      color: #000;
-      border-color: var(--neon-green);
-      box-shadow: 0 0 18px var(--glow);
-    }
-
-    .grid-3 {
+    .project-grid, .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 22px;
-    }
-
-    .omni-card {
-      background: var(--bg-card);
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      border-radius: 16px;
+      padding: 28px;
     }
 
-    .omni-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--neon-green);
-      transform: translateY(-5px);
-      box-shadow: 0 12px 32px rgba(0, 255, 65, 0.16);
-    }
-
-    .card-tag {
+    .card-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--neon-green);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--alien-primary);
       margin-bottom: 8px;
       display: block;
     }
 
-    .omni-card h3 {
+    .card h3 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
       color: var(--text);
       margin-bottom: 12px;
-      line-height: 1.35;
+      font-size: 1.15rem;
     }
 
-    .tech-stack {
+    .tech-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      background: rgba(0, 255, 65, 0.09);
-      border: 1px solid rgba(0, 255, 65, 0.3);
-      color: var(--neon-green);
+    .tag {
+      background: rgba(0, 255, 65, 0.08);
+      border: 1px solid var(--border);
+      color: var(--alien-primary);
       padding: 4px 10px;
       border-radius: 6px;
-      transition: all 0.2s ease;
+      font-family: monospace;
+      font-size: 0.8rem;
     }
 
-    .pill:hover {
-      background: var(--neon-green);
-      color: #000;
-    }
-
-    .bullet-list {
-      list-style: none;
+    .bullets {
+      list-style-type: none;
       color: var(--text-muted);
-      font-size: 0.98rem;
+      line-height: 1.6;
     }
 
-    .bullet-list li {
+    .bullets li {
       position: relative;
-      padding-left: 18px;
-      margin-bottom: 8px;
+      padding-left: 16px;
+      margin-bottom: 6px;
     }
 
-    .bullet-list li::before {
+    .bullets li::before {
       content: '>';
       position: absolute;
       left: 0;
-      color: var(--neon-green);
-      font-weight: bold;
+      color: var(--alien-primary);
     }
 
     .hidden {
       display: none !important;
     }
 
-    .edu-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--neon-green);
-    }
-
-    .edu-meta span {
-      background: rgba(0, 255, 65, 0.08);
-      border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 8px;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .contact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.25s ease;
-    }
-
-    .contact-item:hover {
-      border-color: var(--neon-green);
-      box-shadow: 0 0 22px var(--glow-soft);
-      transform: translateY(-3px);
-    }
-
-    .contact-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--neon-green);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .contact-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.86rem;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 16px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-    }
-
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 28px 22px;
-        text-align: center;
-      }
-      .hero-actions {
-        justify-content: center;
-      }
-      .omnitrix-dial {
-        width: 230px;
-        height: 230px;
-      }
-      .core-button {
-        width: 112px;
-        height: 112px;
-      }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; text-align: center; }
+      .actions { justify-content: center; }
+      .dial-wrapper { width: 220px; height: 220px; }
+      .dial-core { width: 100px; height: 100px; }
     }
   </style>
 </head>
 <body>
   <div class="bg-grid"></div>
-  <div class="bg-radial"></div>
+  <div class="hero-glow"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#top" class="nav-brand">
-        <span class="status-dot"></span>
-        OMNITRIX OS // M. BALAJI
-      </a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <main class="container" id="top">
-    <section class="hero">
+  <div class="container">
+    <header class="hero">
       <div>
-        <span class="sys-badge">SYSTEM ONLINE // v10.0</span>
+        <span class="hud-badge" id="hudStatus">OMNITRIX OS // ALL HEROES ACTIVE</span>
         <h1>M. BALAJI</h1>
-        <p class="hero-subtitle">Software Engineer | Python Full Stack & Machine Learning</p>
-        <p class="hero-bio">
-          Motivated third-year B.Tech Computer Science and Engineering student with hands-on experience in Python full-stack development, REST API design, deep learning image classification, and embedded IoT systems. Seeking an entry-level Software Engineer or Software Development Internship to build reliable, scalable backend and full-stack applications.
+        <p class="subtitle">Python Full Stack & GenAI Engineer</p>
+        <p class="bio">
+          Motivated B.Tech Computer Science and Engineering student leveraging Python full-stack development, REST APIs, deep learning, and AI agent workflows to build scalable, intelligent software systems.
         </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn-omni btn-primary">Explore Projects</a>
-          <a href="https://github.com/balu-collab" target="_blank" rel="noopener" class="btn-omni btn-outline">GitHub</a>
-          <a href="https://www.linkedin.com/in/m-balaji-662824311?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="btn-omni btn-outline">LinkedIn</a>
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">Check Projects</a>
+          <a href="https://github.com/balu-collab" target="_blank" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/m-balaji-662824311" target="_blank" class="btn btn-outline">LinkedIn</a>
         </div>
       </div>
 
-      <div class="dial-stage">
-        <div class="omnitrix-dial" id="omnitrixDial" onclick="activateCore()" title="Click to Cycle Omnitrix Core">
+      <div class="dial-area">
+        <div class="dial-wrapper" id="omnitrix" onclick="transformAlien()">
           <div class="ring-outer"></div>
-          <div class="ring-ticks"></div>
+          <div class="ring-mid"></div>
           <div class="ring-inner"></div>
-          <div class="core-button">
-            <div class="hourglass">
-              <div class="hourglass-inner"></div>
-            </div>
+          <div class="dial-core">
+            <div class="alien-symbol" id="symbol"></div>
           </div>
         </div>
-        <span class="dial-caption" id="dialStatus">TAP CORE TO TRANSFORM MODULE</span>
-      </div>
-    </section>
+        
+        <!-- Animated Hero Sprite Container -->
+        <div class="hero-sprite-container">
+          <svg class="moving-sprite" id="heroSprite" viewBox="0 0 100 100">
+            <!-- Dynamic Ben 10 Emblem Vector -->
+            <polygon points="50,10 90,40 50,90 10,40" fill="var(--alien-primary)" />
+            <polygon points="50,25 75,45 50,75 25,45" fill="#020503" />
+          </svg>
+        </div>
 
-    <section class="section" id="projects">
-      <div class="section-header">
-        <h2>Key Projects</h2>
-        <div class="section-line"></div>
+        <div class="hero-status" id="heroName">TAP CORE TO CYCLE FORM</div>
       </div>
+    </header>
+
+    <section id="projects">
+      <h2 class="section-header">Project Arsenal</h2>
       
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterProjects('all', this)">ALL CORES (3)</button>
-        <button class="filter-btn" onclick="filterProjects('rag', this)">RAG & VECTOR</button>
-        <button class="filter-btn" onclick="filterProjects('agent', this)">AI AGENTS</button>
-        <button class="filter-btn" onclick="filterProjects('fullstack', this)">FULL-STACK GENAI</button>
-      </div>
-
-      <div class="grid-3" id="projectsGrid">
-        <article class="omni-card project-item" data-category="rag">
-          <span class="card-tag">MODULE 01 // RETRIEVAL ENGINE</span>
+      <div class="project-grid">
+        <article class="card" data-hero="rag">
+          <span class="card-meta">HEATBLAST // FIREPOWER</span>
           <h3>RAG-Based Enterprise Document Q&A Assistant</h3>
-          <div class="tech-stack">
-            <span class="pill">Python</span>
-            <span class="pill">FastAPI</span>
-            <span class="pill">LangChain</span>
-            <span class="pill">PostgreSQL/pgvector</span>
-            <span class="pill">React</span>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">PostgreSQL/pgvector</span>
           </div>
-          <ul class="bullet-list">
-            <li>Designed and built a full-stack Retrieval-Augmented Generation (RAG) system enabling users to upload PDFs and query internal documentation with source citations and contextual embeddings.</li>
-            <li>Implemented vector storage, semantic search indexing, and secure FastAPI endpoints paired with an interactive frontend interface.</li>
+          <ul class="bullets">
+            <li>Designed and built a full-stack Retrieval-Augmented Generation (RAG) system enabling users to upload PDFs and query internal documentation.</li>
+            <li>Implemented vector embeddings, semantic search indexing, and secure backend APIs.</li>
           </ul>
         </article>
 
-        <article class="omni-card project-item" data-category="agent">
-          <span class="card-tag">MODULE 02 // AUTONOMOUS LOOP</span>
+        <article class="card" data-hero="agent">
+          <span class="card-meta">XLR8 // VELOCITY</span>
           <h3>Intelligent Autonomous AI Agent & Copilot</h3>
-          <div class="tech-stack">
-            <span class="pill">Python</span>
-            <span class="pill">LangChain</span>
-            <span class="pill">Pydantic</span>
-            <span class="pill">OpenAI/LLMs</span>
-            <span class="pill">FastAPI</span>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">LLMs</span>
           </div>
-          <ul class="bullet-list">
-            <li>Developed a modular AI copilot capable of tool execution, multi-step reasoning, and structured data extraction using Pydantic and custom agent tool loops.</li>
-            <li>Built backend orchestration APIs to handle autonomous workflows, task planning, and error recovery.</li>
+          <ul class="bullets">
+            <li>Developed a modular AI copilot capable of tool execution, multi-step reasoning, and structured data extraction.</li>
+            <li>Built custom orchestration workflows for autonomous task planning.</li>
           </ul>
         </article>
 
-        <article class="omni-card project-item" data-category="fullstack">
-          <span class="card-tag">MODULE 03 // PRODUCTION PLATFORM</span>
+        <article class="card" data-hero="fullstack">
+          <span class="card-meta">UPGRADE // TECHNOPATHY</span>
           <h3>Full-Stack GenAI Web Application</h3>
-          <div class="tech-stack">
-            <span class="pill">Python</span>
-            <span class="pill">FastAPI</span>
-            <span class="pill">Next.js/React</span>
-            <span class="pill">Tailwind CSS</span>
-            <span class="pill">PostgreSQL</span>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">React</span>
+            <span class="tag">Tailwind CSS</span>
           </div>
-          <ul class="bullet-list">
-            <li>Engineered a production-grade full-stack platform featuring real-time AI content generation, user authentication, and persistent session history managed through relational databases.</li>
+          <ul class="bullets">
+            <li>Engineered a full-stack platform featuring real-time AI content generation, user authentication, and persistent session history.</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="section-header">
-        <h2>Technical Arsenal</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="omni-card">
-          <span class="card-tag">ARSENAL 01 // LANGUAGES</span>
-          <h3>Programming & Markup</h3>
-          <div class="tech-stack">
-            <span class="pill">Python</span>
-            <span class="pill">SQL</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">HTML5</span>
-            <span class="pill">CSS3</span>
-            <span class="pill">Embedded C/C++</span>
+    <section id="skills">
+      <h2 class="section-header">Technical Arsenal</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <span class="card-meta">CORE 01 // LANGUAGES</span>
+          <h3>Programming & Scripting</h3>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML/CSS</span>
+            <span class="tag">C/C++</span>
           </div>
         </div>
 
-        <div class="omni-card">
-          <span class="card-tag">ARSENAL 02 // FRAMEWORKS & AI</span>
-          <h3>Frameworks & Libraries</h3>
-          <div class="tech-stack">
-            <span class="pill">FastAPI</span>
-            <span class="pill">TensorFlow</span>
-            <span class="pill">Keras</span>
-            <span class="pill">Pandas</span>
-            <span class="pill">NumPy</span>
-            <span class="pill">SymPy</span>
-            <span class="pill">Matplotlib</span>
-            <span class="pill">LangChain</span>
-            <span class="pill">Pydantic</span>
+        <div class="card">
+          <span class="card-meta">CORE 02 // AI & FRAMEWORKS</span>
+          <h3>GenAI & Backend</h3>
+          <div class="tech-tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Pydantic</span>
           </div>
         </div>
 
-        <div class="omni-card">
-          <span class="card-tag">ARSENAL 03 // INFRASTRUCTURE</span>
-          <h3>Databases & Developer Tools</h3>
-          <div class="tech-stack">
-            <span class="pill">PostgreSQL</span>
-            <span class="pill">Git / GitHub</span>
-            <span class="pill">VS Code</span>
-            <span class="pill">Google Colab</span>
-            <span class="pill">Arduino IDE</span>
+        <div class="card">
+          <span class="card-meta">CORE 03 // INFRASTRUCTURE</span>
+          <h3>Databases & Tools</h3>
+          <div class="tech-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Git/GitHub</span>
+            <span class="tag">Docker</span>
+            <span class="tag">VS Code</span>
           </div>
         </div>
 
-        <div class="omni-card">
-          <span class="card-tag">ARSENAL 04 // ARCHITECTURE</span>
-          <h3>Core Engineering Concepts</h3>
-          <div class="tech-stack">
-            <span class="pill">Object-Oriented Programming (OOP)</span>
-            <span class="pill">RESTful APIs</span>
-            <span class="pill">Convolutional Neural Networks (CNNs)</span>
-            <span class="pill">Data Preprocessing</span>
-            <span class="pill">Object-Oriented Analysis & Design (OOAD)</span>
-            <span class="pill">Prompt Engineering</span>
+        <div class="card">
+          <span class="card-meta">CORE 04 // ENGINEERING</span>
+          <h3>Concepts & Architecture</h3>
+          <div class="tech-tags">
+            <span class="tag">OOP</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">CNNs</span>
+            <span class="tag">OOP/OOAD</span>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="section" id="education">
-      <div class="section-header">
-        <h2>Education & Certifications</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="omni-card">
-          <span class="card-tag">ACADEMIC RECORD</span>
-          <h3>B.Tech in Computer Science and Engineering (CSE)</h3>
-          <p style="color: var(--text-muted);">QIS College of Engineering and Technology (JNTUK R23 Regulation)</p>
-          <div class="edu-meta">
-            <span>Expected Graduation: 2028</span>
-            <span>CGPA: 6.6</span>
-          </div>
-        </div>
-
-        <div class="omni-card">
-          <span class="card-tag">CREDENTIALS & COURSEWORK</span>
-          <h3>NPTEL & Core Computer Science</h3>
-          <ul class="bullet-list">
-            <li><strong>NPTEL Online Certifications:</strong> Registered candidate; completed Python programming coursework and practical assignments.</li>
-            <li><strong>Relevant Coursework:</strong> Data Structures & Algorithms, Object-Oriented Analysis & Design (OOAD), Database Management Systems, Machine Learning, Digital Logic Design.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="section-header">
-        <h2>Communication Uplink</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="contact-grid">
-        <a href="tel:+918074608202" class="contact-item">
-          <span class="contact-label">Phone</span>
-          <span class="contact-val">+91 8074608202</span>
-        </a>
-        <a href="mailto:manam.balaji137@gmail.com" class="contact-item">
-          <span class="contact-label">Email</span>
-          <span class="contact-val">manam.balaji137@gmail.com</span>
-        </a>
-        <div class="contact-item">
-          <span class="contact-label">Location</span>
-          <span class="contact-val">Kanigiri / Ongole, Andhra Pradesh (Current: Hyderabad, Telangana)</span>
-        </div>
-        <a href="https://www.linkedin.com/in/m-balaji-662824311?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="contact-item">
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-val">linkedin.com/in/m-balaji-662824311</span>
-        </a>
-        <a href="https://github.com/balu-collab" target="_blank" rel="noopener" class="contact-item">
-          <span class="contact-label">GitHub</span>
-          <span class="contact-val">github.com/balu-collab</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    OMNITRIX OS // M. BALAJI — BUILT WITH PYTHON FULL-STACK & GENAI PRECISION
-  </footer>
+  </div>
 
   <script>
-    const modes = ['all', 'rag', 'agent', 'fullstack'];
-    const labels = [
-      'CORE ACTIVE: ALL MODULES',
-      'CORE ACTIVE: RAG ENGINE',
-      'CORE ACTIVE: AI AGENT LOOP',
-      'CORE ACTIVE: FULL-STACK GENAI'
+    const alienForms = [
+      {
+        name: 'OMNI-PRIME',
+        status: 'ALL HEROES ACTIVE',
+        primary: '#00FF41',
+        secondary: '#008F11',
+        glow: 'rgba(0, 255, 65, 0.4)',
+        filter: 'all',
+        spriteColor: '#00FF41',
+        spriteInner: '#020503'
+      },
+      {
+        name: 'HEATBLAST',
+        status: 'RAG CORE ENGAGED',
+        primary: '#FF5722',
+        secondary: '#E64A19',
+        glow: 'rgba(255, 87, 34, 0.5)',
+        filter: 'rag',
+        spriteColor: '#FF5722',
+        spriteInner: '#3E0D00'
+      },
+      {
+        name: 'XLR8',
+        status: 'AI AGENT CORE ENGAGED',
+        primary: '#03A9F4',
+        secondary: '#0288D1',
+        glow: 'rgba(3, 169, 244, 0.5)',
+        filter: 'agent',
+        spriteColor: '#03A9F4',
+        spriteInner: '#002633'
+      },
+      {
+        name: 'UPGRADE',
+        status: 'FULL-STACK CORE ENGAGED',
+        primary: '#9C27B0',
+        secondary: '#7B1FA2',
+        glow: 'rgba(156, 39, 176, 0.5)',
+        filter: 'fullstack',
+        spriteColor: '#9C27B0',
+        spriteInner: '#290033'
+      }
     ];
-    let currentIndex = 0;
 
-    function filterProjects(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+    let currentFormIndex = 0;
 
-      document.querySelectorAll('.project-item').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
+    function applyAlienForm(index) {
+      const form = alienForms[index];
+      const root = document.documentElement;
+
+      root.style.setProperty('--alien-primary', form.primary);
+      root.style.setProperty('--alien-secondary', form.secondary);
+      root.style.setProperty('--alien-glow', form.glow);
+
+      document.getElementById('heroName').textContent = form.name;
+      document.getElementById('hudStatus').textContent = OMNITRIX OS // ${form.status};
+
+      // Update Sprite Colors dynamically
+      const sprite = document.getElementById('heroSprite');
+      sprite.querySelector('polygon[fill="var(--alien-primary)"]').setAttribute('fill', form.spriteColor);
+      sprite.querySelector('polygon[fill="#020503"]').setAttribute('fill', form.spriteInner);
+
+      const dial = document.getElementById('omnitrix');
+      dial.classList.remove('transforming');
+      void dial.offsetWidth;
+      dial.classList.add('transforming');
+
+      document.querySelectorAll('.card[data-hero]').forEach(card => {
+        if (form.filter === 'all' || card.getAttribute('data-hero') === form.filter) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
         }
       });
-
-      const idx = modes.indexOf(category);
-      if (idx !== -1) {
-        currentIndex = idx;
-        document.getElementById('dialStatus').textContent = labels[idx];
-      }
     }
 
-    function activateCore() {
-      const dial = document.getElementById('omnitrixDial');
-      dial.classList.toggle('transformed');
-      currentIndex = (currentIndex + 1) % modes.length;
-      const nextMode = modes[currentIndex];
-      const buttons = document.querySelectorAll('.filter-btn');
-      filterProjects(nextMode, buttons[currentIndex]);
+    function transformAlien() {
+      currentFormIndex = (currentFormIndex + 1) % alienForms.length;
+      applyAlienForm(currentFormIndex);
     }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
   </script>
 </body>
 </html>
